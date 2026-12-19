@@ -14,7 +14,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; img-src 'self' data: https://bubangofficial.vercel.app https://bubang.awack.studio; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self';"
+          "value": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; img-src 'self' data: https://bubangofficial.vercel.app https://bubang.awack.studio; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; frame-src https://www.openstreetmap.org; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self';"
         },
         {
           "key": "X-Content-Type-Options",
@@ -49,6 +49,28 @@
           "value": "same-origin"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/history",
+      "destination": "/history/index.html"
+    },
+    {
+      "source": "/history/feb-27",
+      "destination": "/history/feb-27/index.html"
+    },
+    {
+      "source": "/history/keelung",
+      "destination": "/history/keelung/index.html"
+    },
+    {
+      "source": "/history/green-island",
+      "destination": "/history/green-island/index.html"
+    },
+    {
+      "source": "/history/machangding",
+      "destination": "/history/machangding/index.html"
     }
   ]
 }
