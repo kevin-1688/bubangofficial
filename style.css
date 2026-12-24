@@ -3,6 +3,11 @@
    Mobile-first, with animation layer
 ════════════════════════════════════════ */
 
+/* ── Ǒ ── Google Fonts 的 Cinzel 沒有這個字，瀏覽器會拿別的字體補，看起來比較細。
+   這兩個檔案只有一個字，用 Cinzel 的 O 和 ˇ 組成（授權見 fonts/Cinzel-OFL.txt）。 */
+@font-face { font-family: 'Cinzel O Caron'; font-weight: 600; font-display: swap; src: url('/fonts/cinzel-o-caron-600.woff2') format('woff2'); unicode-range: U+01D1; }
+@font-face { font-family: 'Cinzel O Caron'; font-weight: 900; font-display: swap; src: url('/fonts/cinzel-o-caron-900.woff2') format('woff2'); unicode-range: U+01D1; }
+
 /* ── TOKENS ── */
 :root {
   --surveillance: #111118;
@@ -64,7 +69,7 @@ nav {
 }
 
 .nav-logo {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel O Caron', 'Cinzel', serif;
   font-size: 1rem;
   font-weight: 900;
   letter-spacing: 0.2em;
@@ -197,7 +202,7 @@ nav {
 }
 
 .hero-title-main {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel O Caron', 'Cinzel', serif;
   font-weight: 900;
   font-size: clamp(3.5rem, 16vw, 10rem);
   line-height: 0.9;
@@ -651,7 +656,7 @@ nav {
 
 /* ════════════ FOOTER ════════════ */
 footer { padding: 4rem 1.5rem 3rem; border-top: 1px solid rgba(196,98,45,0.12); text-align: center; }
-.footer-logo { font-family: 'Cinzel', serif; font-size: 1.8rem; font-weight: 900; color: var(--ember); letter-spacing: 0.25em; display: block; margin-bottom: 0.4rem; }
+.footer-logo { font-family: 'Cinzel O Caron', 'Cinzel', serif; font-size: 1.8rem; font-weight: 900; color: var(--ember); letter-spacing: 0.25em; display: block; margin-bottom: 0.4rem; }
 .footer-logo-sub { font-family: 'Noto Serif TC', serif; font-size: 0.65rem; font-weight: 300; letter-spacing: 0.45em; color: var(--text-muted); display: block; margin-bottom: 2.5rem; }
 .footer-manifesto { font-family: 'Noto Serif TC', serif; font-size: 0.85rem; line-height: 2; color: var(--text-faint); max-width: 460px; margin: 0 auto 2.5rem; font-weight: 300; }
 .footer-steam:not(:has(a)) { display: none; }
@@ -662,7 +667,7 @@ footer { padding: 4rem 1.5rem 3rem; border-top: 1px solid rgba(196,98,45,0.12); 
 .footer-bottom { font-family: 'Courier Prime', monospace; font-size: 0.55rem; letter-spacing: 0.18em; color: var(--text-faint); border-top: 1px solid rgba(212,201,184,0.04); padding-top: 1.5rem; line-height: 1.8; }
 
 /* Noto Serif TC 的 Ā 會把長音符號擠歪，內文裡的遊戲名改用標題字體 */
-.game-name { font-family: 'Cinzel', serif; font-weight: 600; font-size: 0.94em; white-space: nowrap; }
+.game-name { font-family: 'Cinzel O Caron', 'Cinzel', serif; font-weight: 600; font-size: 0.94em; white-space: nowrap; }
 /* 中文沒有斜體，避免瀏覽器硬把字壓斜 */
 :lang(zh-TW) :is(.hero-tagline, .manifesto-quote blockquote, .sf-warning p, .endings-question) { font-family: 'Noto Serif TC', serif; font-style: normal; }
 /* 英文頁沒有中文小標，補回標題和內文的間距 */
