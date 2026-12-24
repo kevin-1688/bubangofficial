@@ -32,27 +32,27 @@
   <text x="600" y="380" text-anchor="middle" font-family="serif" font-size="320" font-weight="900" fill="#C4622D" opacity="0.04" filter="url(#blur)">無望</text>
 
   <!-- Year badge -->
-  <text x="600" y="190" text-anchor="middle" font-family="monospace" font-size="16" letter-spacing="8" fill="#7A7060">1952 — 1955　｜　TAIWAN</text>
+  <text x="600" y="190" text-anchor="middle" font-family="monospace" font-size="16" letter-spacing="8" fill="#7A7060">1947 — 1960　｜　TAIWAN</text>
 
   <!-- Main title EN -->
-  <text x="600" y="300" text-anchor="middle" font-family="serif" font-size="96" font-weight="900" letter-spacing="-2" fill="#D4C9B8">BÚ-BĀNG</text>
+  <text x="600" y="300" text-anchor="middle" font-family="serif" font-size="96" font-weight="900" letter-spacing="-2" fill="#D4C9B8">BǑ-BĀNG</text>
 
   <!-- Chinese subtitle -->
-  <text x="600" y="360" text-anchor="middle" font-family="serif" font-size="32" letter-spacing="32" fill="#C4622D">無　望</text>
+  <text x="616" y="360" text-anchor="middle" font-family="serif" font-size="32" letter-spacing="32" fill="#C4622D">無　望</text>
 
   <!-- Divider -->
   <line x1="400" y1="390" x2="800" y2="390" stroke="#C4622D" stroke-width="1" opacity="0.4"/>
 
   <!-- Tagline -->
-  <text x="600" y="430" text-anchor="middle" font-family="serif" font-size="20" fill="#7A7060" font-style="italic">In an era where everything is stripped away,</text>
-  <text x="600" y="458" text-anchor="middle" font-family="serif" font-size="20" fill="#7A7060" font-style="italic">your body is the last frontier of freedom.</text>
+  <text x="600" y="430" text-anchor="middle" font-family="serif" font-size="20" fill="#7A7060" font-style="italic">In an age that took everything away,</text>
+  <text x="600" y="458" text-anchor="middle" font-family="serif" font-size="20" fill="#7A7060" font-style="italic">the body was the last freedom.</text>
 
   <!-- Genre tag -->
   <rect x="480" y="490" width="240" height="32" rx="0" fill="none" stroke="#C4622D" stroke-width="1" opacity="0.4"/>
-  <text x="600" y="511" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="4" fill="#C4622D" opacity="0.8">FITNESS-DRIVEN NARRATIVE RPG</text>
+  <text x="600" y="511" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="4" fill="#C4622D" opacity="0.8">NARRATIVE ADVENTURE</text>
 
   <!-- Studio -->
-  <text x="600" y="590" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="4" fill="#3A3530">AWACK STUDIO　｜　2026</text>
+  <text x="600" y="590" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="4" fill="#7A7060">WAKE STUDIO</text>
 
   <!-- Bottom border -->
   <rect x="0" y="628" width="1200" height="2" fill="#C4622D" opacity="0.3"/>
