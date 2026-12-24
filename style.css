@@ -591,6 +591,7 @@ nav {
 .location-card[data-loc="keelung"]::before { background: radial-gradient(ellipse at center, rgba(79,93,91,0.15) 0%, transparent 70%); }
 .location-card[data-loc="mountain"]::before { background: radial-gradient(ellipse at center, rgba(27,48,34,0.25) 0%, transparent 70%); }
 .location-card[data-loc="greenisland"]::before { background: radial-gradient(ellipse at center, rgba(0,91,150,0.15) 0%, transparent 70%); }
+.location-card[data-loc="machangding"]::before { background: radial-gradient(ellipse at center, rgba(112,128,144,0.15) 0%, transparent 70%); }
 .location-card:hover::before { opacity: 1; }
 .location-card:hover { background: rgba(212,201,184,0.02); }
 .location-icon { font-family: 'Courier Prime', monospace; font-size: 0.55rem; letter-spacing: 0.4em; color: var(--text-faint); display: block; margin-bottom: 1.5rem; }
@@ -601,6 +602,7 @@ nav {
 .location-card[data-loc="keelung"] .location-theme { color: #7BA8A0; }
 .location-card[data-loc="mountain"] .location-theme { color: #CF5C36; }
 .location-card[data-loc="greenisland"] .location-theme { color: #3E8CC4; }
+.location-card[data-loc="machangding"] .location-theme { color: #9AA6B2; }
 .location-symbol { font-family: 'Noto Serif TC', serif; font-size: 0.75rem; line-height: 2; color: var(--text-muted); font-weight: 300; }
 
 /* ════════════ HOW IT PLAYS ════════════ */
@@ -693,6 +695,7 @@ footer { padding: 4rem 1.5rem 3rem; border-top: 1px solid rgba(196,98,45,0.12); 
   .act-card { border-bottom: 1px solid rgba(212,201,184,0.06); }
   .pillars-grid { grid-template-columns: 1fr 1fr; }
   .locations-list { grid-template-columns: 1fr 1fr; }
+  .location-card:last-child { grid-column: 1 / -1; }
   .play-grid { grid-template-columns: 1fr 1fr; }
   .sf-intro { grid-template-columns: 1fr 1fr; gap: 4rem; }
 }
@@ -714,9 +717,10 @@ footer { padding: 4rem 1.5rem 3rem; border-top: 1px solid rgba(196,98,45,0.12); 
   .sf-intro { gap: 6rem; }
   #locations { padding: 8rem 0; }
   #locations .section-header { padding: 0 4rem 5rem; }
-  .locations-list { grid-template-columns: repeat(4, 1fr); }
-  .location-card { border-bottom: none; border-right: 1px solid rgba(212,201,184,0.05); padding: 5rem 2.5rem; }
-  .location-card:last-child { border-right: none; }
+  .locations-list { grid-template-columns: repeat(5, 1fr); }
+  .location-card { border-bottom: none; border-right: 1px solid rgba(212,201,184,0.05); padding: 5rem 1.5rem; }
+  .location-card:last-child { border-right: none; grid-column: auto; }
+  :lang(en) .location-name-zh { font-size: clamp(1.25rem, 2.05vw, 2rem); } /* 五欄時 Machangding 會超出欄寬 */
   #play { padding: 8rem 4rem; }
   .play-grid { grid-template-columns: repeat(3, 1fr); }
   #endings { padding: 8rem 4rem; }
