@@ -207,7 +207,7 @@ nav {
   position: relative;
 }
 .hero-title-main::before {
-  content: 'BÚ-BĀNG';
+  content: 'BǑ-BĀNG';
   position: absolute; inset: 0;
   color: transparent;
   -webkit-text-stroke: 1px rgba(196,98,45,0.18);
@@ -233,15 +233,6 @@ nav {
   max-width: 560px;
   margin: 0 auto;
   line-height: 1.9;
-}
-.hero-tagline-zh {
-  font-family: 'Noto Serif TC', serif;
-  font-size: 0.78rem;
-  color: var(--text-faint);
-  display: block;
-  margin-top: 0.5rem;
-  letter-spacing: 0.08em;
-  font-style: normal;
 }
 
 /* Typewriter cursor blink on tagline */
@@ -430,6 +421,7 @@ nav {
   margin: 0 auto;
 }
 .manifesto-label {
+  font-weight: 400;
   font-family: 'Courier Prime', monospace;
   font-size: 0.6rem;
   letter-spacing: 0.5em;
@@ -568,7 +560,6 @@ nav {
 .sf-side-sub { font-family: 'Noto Serif TC', serif; font-size: 0.75rem; letter-spacing: 0.2em; color: var(--text-muted); display: block; margin-bottom: 1.5rem; }
 .sf-side p { font-family: 'Noto Serif TC', serif; font-size: 0.88rem; line-height: 2.2; color: var(--text-muted); font-weight: 300; }
 .sf-bar-demo { margin-top: 2rem; }
-.sf-bar-label { font-family: 'Courier Prime', monospace; font-size: 0.55rem; letter-spacing: 0.3em; color: var(--text-faint); margin-bottom: 0.4rem; display: flex; justify-content: space-between; }
 .sf-bar { height: 3px; background: rgba(212,201,184,0.06); position: relative; overflow: hidden; }
 .sf-bar-fill { height: 100%; position: absolute; left: 0; transition: width 0.1s ease; }
 .silence .sf-bar-fill { background: var(--silence-blue); width: 65%; }
@@ -595,7 +586,6 @@ nav {
 .location-card[data-loc="keelung"]::before { background: radial-gradient(ellipse at center, rgba(79,93,91,0.15) 0%, transparent 70%); }
 .location-card[data-loc="mountain"]::before { background: radial-gradient(ellipse at center, rgba(27,48,34,0.25) 0%, transparent 70%); }
 .location-card[data-loc="greenisland"]::before { background: radial-gradient(ellipse at center, rgba(0,91,150,0.15) 0%, transparent 70%); }
-.location-card[data-loc="machangding"]::before { background: radial-gradient(ellipse at center, rgba(112,128,144,0.15) 0%, transparent 70%); }
 .location-card:hover::before { opacity: 1; }
 .location-card:hover { background: rgba(212,201,184,0.02); }
 .location-icon { font-family: 'Courier Prime', monospace; font-size: 0.55rem; letter-spacing: 0.4em; color: var(--text-faint); display: block; margin-bottom: 1.5rem; }
@@ -606,34 +596,31 @@ nav {
 .location-card[data-loc="keelung"] .location-theme { color: #7BA8A0; }
 .location-card[data-loc="mountain"] .location-theme { color: #CF5C36; }
 .location-card[data-loc="greenisland"] .location-theme { color: #3E8CC4; }
-.location-card[data-loc="machangding"] .location-theme { color: var(--blood-dark); }
-.location-symbol { font-family: 'Noto Serif TC', serif; font-size: 0.75rem; line-height: 2; color: var(--text-faint); font-weight: 300; }
+.location-symbol { font-family: 'Noto Serif TC', serif; font-size: 0.75rem; line-height: 2; color: var(--text-muted); font-weight: 300; }
 
-/* ════════════ EXERCISE ════════════ */
-#exercise { padding: 5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
-.exercise-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: rgba(212,201,184,0.05); margin-top: 3rem; }
-.exercise-card { background: var(--surveillance); padding: 2rem 1.5rem; transition: background 0.3s; }
-.exercise-card:hover { background: rgba(196,98,45,0.03); }
-.exercise-motion { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.2rem; }
-.exercise-motion-zh { font-family: 'Noto Serif TC', serif; font-size: 0.68rem; color: var(--text-muted); display: block; margin-bottom: 1.2rem; letter-spacing: 0.15em; }
-.exercise-attr { font-family: 'Courier Prime', monospace; font-size: 0.62rem; letter-spacing: 0.3em; color: var(--ember); display: block; margin-bottom: 0.8rem; text-transform: uppercase; }
-.exercise-desc { font-family: 'Noto Serif TC', serif; font-size: 0.8rem; line-height: 1.9; color: var(--text-faint); font-weight: 300; }
-.exercise-privacy-note {
+/* ════════════ HOW IT PLAYS ════════════ */
+#play { padding: 5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+.play-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: rgba(212,201,184,0.05); margin-top: 3rem; }
+.play-card { background: var(--surveillance); padding: 2rem 1.5rem; transition: background 0.3s; }
+.play-card:hover { background: rgba(196,98,45,0.03); }
+.play-name { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.2rem; }
+.play-name-zh { font-family: 'Noto Serif TC', serif; font-size: 0.68rem; color: var(--text-muted); display: block; margin-bottom: 1.2rem; letter-spacing: 0.15em; }
+.play-key { font-family: 'Courier Prime', monospace; font-size: 0.62rem; letter-spacing: 0.3em; color: var(--ember); display: block; margin-bottom: 0.8rem; text-transform: uppercase; }
+.play-desc { font-family: 'Noto Serif TC', serif; font-size: 0.8rem; line-height: 1.9; color: var(--text-muted); font-weight: 300; }
+.play-note {
   margin-top: 3rem; padding: 1.5rem;
   border: 1px solid rgba(212,201,184,0.06);
   display: flex; align-items: center; gap: 1.5rem;
   flex-wrap: wrap;
 }
-.privacy-icon { font-family: 'Courier Prime', monospace; font-size: 0.58rem; letter-spacing: 0.25em; color: var(--ember); white-space: nowrap; }
-.privacy-text { font-family: 'Noto Serif TC', serif; font-size: 0.8rem; line-height: 1.9; color: var(--text-muted); }
+.play-note-label { font-family: 'Courier Prime', monospace; font-size: 0.58rem; letter-spacing: 0.25em; color: var(--ember); white-space: nowrap; }
+.play-note-text { font-family: 'Noto Serif TC', serif; font-size: 0.8rem; line-height: 1.9; color: var(--text-muted); }
 
 /* ════════════ ENDINGS ════════════ */
 #endings { padding: 5rem 1.5rem; background: var(--shadow); text-align: center; }
 .endings-container { max-width: 780px; margin: 0 auto; }
 .endings-tagline { font-family: 'Noto Serif TC', serif; font-size: clamp(1rem, 3.5vw, 1.8rem); font-weight: 300; line-height: 2.1; color: var(--text-muted); margin: 2.5rem 0; }
 .endings-tagline strong { color: var(--text-primary); font-weight: 700; }
-.endings-count { font-family: 'Cinzel', serif; font-size: clamp(3.5rem, 14vw, 6rem); font-weight: 900; color: var(--ember); display: block; margin: 1.5rem 0; text-shadow: 0 0 60px rgba(196,98,45,0.35); }
-.endings-count span { font-family: 'Noto Serif TC', serif; font-size: 0.28em; font-weight: 300; color: var(--text-muted); display: block; letter-spacing: 0.5em; }
 .endings-question { font-family: 'IM Fell English', serif; font-style: italic; font-size: clamp(0.95rem, 2.5vw, 1.35rem); color: var(--text-primary); margin-top: 2.5rem; line-height: 1.9; }
 .endings-question em { display: block; font-size: 0.8em; color: var(--text-muted); margin-top: 0.5rem; font-style: normal; font-family: 'Noto Serif TC', serif; letter-spacing: 0.1em; }
 
@@ -658,7 +645,7 @@ nav {
 }
 .roadmap-item.active::before { background: var(--ember); box-shadow: 0 0 12px rgba(196,98,45,0.6); }
 .roadmap-date { font-family: 'Courier Prime', monospace; font-size: 0.6rem; letter-spacing: 0.15em; color: var(--text-muted); text-align: right; padding-right: 1.5rem; padding-top: 0.2rem; line-height: 1.6; }
-.roadmap-content h4 { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+.roadmap-content h3 { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
 .roadmap-content p { font-family: 'Noto Serif TC', serif; font-size: 0.78rem; line-height: 2; color: var(--text-muted); font-weight: 300; }
 .roadmap-tag { display: inline-block; font-family: 'Courier Prime', monospace; font-size: 0.52rem; letter-spacing: 0.2em; padding: 0.18rem 0.55rem; border: 1px solid var(--ember); color: var(--ember); margin-bottom: 0.4rem; text-transform: uppercase; }
 
@@ -667,10 +654,19 @@ footer { padding: 4rem 1.5rem 3rem; border-top: 1px solid rgba(196,98,45,0.12); 
 .footer-logo { font-family: 'Cinzel', serif; font-size: 1.8rem; font-weight: 900; color: var(--ember); letter-spacing: 0.25em; display: block; margin-bottom: 0.4rem; }
 .footer-logo-sub { font-family: 'Noto Serif TC', serif; font-size: 0.65rem; font-weight: 300; letter-spacing: 0.45em; color: var(--text-muted); display: block; margin-bottom: 2.5rem; }
 .footer-manifesto { font-family: 'Noto Serif TC', serif; font-size: 0.85rem; line-height: 2; color: var(--text-faint); max-width: 460px; margin: 0 auto 2.5rem; font-weight: 300; }
+.footer-steam:not(:has(a)) { display: none; }
+.footer-steam { margin-bottom: 2.5rem; }
 .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2.5rem; list-style: none; flex-wrap: wrap; }
 .footer-links a { font-family: 'Courier Prime', monospace; font-size: 0.6rem; letter-spacing: 0.2em; color: var(--text-faint); text-decoration: none; text-transform: uppercase; transition: color 0.3s; }
 .footer-links a:hover { color: var(--ember); }
 .footer-bottom { font-family: 'Courier Prime', monospace; font-size: 0.55rem; letter-spacing: 0.18em; color: var(--text-faint); border-top: 1px solid rgba(212,201,184,0.04); padding-top: 1.5rem; line-height: 1.8; }
+
+/* Noto Serif TC 的 Ā 會把長音符號擠歪，內文裡的遊戲名改用標題字體 */
+.game-name { font-family: 'Cinzel', serif; font-weight: 600; font-size: 0.94em; white-space: nowrap; }
+/* 中文沒有斜體，避免瀏覽器硬把字壓斜 */
+:lang(zh-TW) :is(.hero-tagline, .manifesto-quote blockquote, .sf-warning p, .endings-question) { font-family: 'Noto Serif TC', serif; font-style: normal; }
+/* 英文頁沒有中文小標，補回標題和內文的間距 */
+.pillar-title-en:has(+ .pillar-desc), .play-name:has(+ .play-key), .sf-side h3:has(+ p), .location-name-zh:has(+ .location-theme) { margin-bottom: 1rem; }
 
 /* ════════════ ANIMATIONS ════════════ */
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -692,7 +688,7 @@ footer { padding: 4rem 1.5rem 3rem; border-top: 1px solid rgba(196,98,45,0.12); 
   .act-card { border-bottom: 1px solid rgba(212,201,184,0.06); }
   .pillars-grid { grid-template-columns: 1fr 1fr; }
   .locations-list { grid-template-columns: 1fr 1fr; }
-  .exercise-grid { grid-template-columns: 1fr 1fr; }
+  .play-grid { grid-template-columns: 1fr 1fr; }
   .sf-intro { grid-template-columns: 1fr 1fr; gap: 4rem; }
 }
 
@@ -713,11 +709,11 @@ footer { padding: 4rem 1.5rem 3rem; border-top: 1px solid rgba(196,98,45,0.12); 
   .sf-intro { gap: 6rem; }
   #locations { padding: 8rem 0; }
   #locations .section-header { padding: 0 4rem 5rem; }
-  .locations-list { grid-template-columns: repeat(5, 1fr); }
+  .locations-list { grid-template-columns: repeat(4, 1fr); }
   .location-card { border-bottom: none; border-right: 1px solid rgba(212,201,184,0.05); padding: 5rem 2.5rem; }
   .location-card:last-child { border-right: none; }
-  #exercise { padding: 8rem 4rem; }
-  .exercise-grid { grid-template-columns: repeat(3, 1fr); }
+  #play { padding: 8rem 4rem; }
+  .play-grid { grid-template-columns: repeat(3, 1fr); }
   #endings { padding: 8rem 4rem; }
   #roadmap { padding: 8rem 4rem; }
   footer { padding: 6rem 4rem 4rem; }

@@ -66,15 +66,9 @@ function typewriter(el, text, speed = 38) {
 }
 
 const taglineEl = document.querySelector('.hero-tagline');
-if (taglineEl) {
-  setTimeout(() => {
-    const line1 = 'In an era where everything is stripped away,';
-    const line2 = '\nyour body is the last frontier of freedom.';
-    const zhEl = taglineEl.querySelector('.hero-tagline-zh');
-    taglineEl.textContent = '';
-    if (zhEl) taglineEl.appendChild(zhEl);
-    typewriter(taglineEl, line1 + line2, 32);
-  }, 2000);
+if (taglineEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const taglineText = taglineEl.textContent.trim();
+  setTimeout(() => typewriter(taglineEl, taglineText, 32), 2000);
 }
 
 // ── 5. CANVAS PARTICLE SYSTEM (ember sparks) ──
@@ -279,3 +273,22 @@ const sectionObserver = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.4 });
 sections.forEach(s => sectionObserver.observe(s));
+
+// ── 10. STEAM LINK ──
+// 商店頁公開後，把網址填進 STEAM_URL，中英文頁面的按鈕就會一起出現。
+// 只接受 https://store.steampowered.com/app/<App ID>，留空就完全不顯示。
+const STEAM_URL = '';
+
+if (/^https:\/\/store\.steampowered\.com\/app\/\d+/.test(STEAM_URL)) {
+  document.querySelectorAll('[data-steam-slot]').forEach(slot => {
+    const link = document.createElement('a');
+    link.href = STEAM_URL;
+    link.className = 'btn-primary';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const label = document.createElement('span');
+    label.textContent = document.documentElement.lang === 'en' ? 'Wishlist on Steam' : '在 Steam 加入願望清單';
+    link.appendChild(label);
+    slot.replaceWith(link);
+  });
+}
