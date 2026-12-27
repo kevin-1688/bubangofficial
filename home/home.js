@@ -1,4 +1,4 @@
-// BǑ-BĀNG 首頁：Steam 連結，以及六段場景的換幕動態（GSAP）
+// BǑ-BĀNG 首頁：Steam 連結，以及六段場景在同一個畫面裡換幕的動態（GSAP）
 (() => {
 // 商店頁公開後，把網址填進 STEAM_URL，中英文首頁的按鈕就會一起出現。
 // 只接受 https://store.steampowered.com/app/<App ID>，留空就完全不顯示。
@@ -22,18 +22,19 @@ function sync() {
   const h = innerHeight, w = root.offsetWidth, next = still.matches || h < 480 ? 'still' : 'run';
   // 手機網址列收合只會差幾十 px，不必重來
   if (next === mode && (next === 'still' || (w === width && Math.abs(h - view) < 120))) return;
+  // 第一次看網址的 #act，之後改視窗大小就留在同一幕
+  const here = mode === 'run' ? Math.round(scrollY / view) : mode ? -1 : [...root.querySelectorAll('.scene')].findIndex((el) => '#' + el.id === location.hash);
   stop();
   mode = next; view = h; width = w;
   if (mode === 'still') return;
   root.style.setProperty('--scene', h + 'px');
   root.classList.add('run');
-  const at = [...root.querySelectorAll('.scene')].findIndex((el) => '#' + el.id === location.hash);
-  if (at > 0) window.scrollTo(0, at * h);
+  if (here > 0 && here < 6) window.scrollTo(0, here * h);
   ctx = gsap.context(() => move(h, w > 860), root);
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }
 function stop() {
-  off?.(); ctx?.revert(); off = ctx = null;
+  ctx?.revert(); off?.(); off = ctx = null;
   root.classList.remove('run'); root.style.removeProperty('--scene');
 }
 
@@ -41,9 +42,15 @@ function move(H, wide) {
   const all = (s, el = root) => gsap.utils.toArray(el.querySelectorAll(s));
   const scenes = all('.scene'), last = scenes.length - 1;
   const top = () => window.scrollY;
-  const cut = { opacity: 0, x: -90, y: 50, rotation: -7, duration: 0.55, ease: 'power4.out', stagger: 0.03 };
+  // 文字從左邊飛進來，右邊的字先到。SVG 裡的位移用 viewBox 單位，先換算成畫面上的 px
+  const far = wide ? 340 : 170;
+  const fly = (tl, paths, at) => paths.length && tl.from(paths, {
+    x: (i, el) => { const svg = el.ownerSVGElement; return -far * svg.viewBox.baseVal.width / (svg.clientWidth || 280); },
+    opacity: 0, duration: 0.75, ease: 'power3.out', stagger: { each: 0.03, from: 'end' },
+  }, at);
+  const slide = { x: -far, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 };
 
-  // 進場：每一幕停好之後各演一次。鏡頭越往後越慢，馬場町完全不動，只剩霧。
+  // 進場：每一幕出現時各演一次。鏡頭越往後越慢，馬場町完全不動，只剩霧。
   const shots = [
     null,
     [{ scale: 1.12, xPercent: -5 }, { xPercent: 3, duration: 7 }],
@@ -55,38 +62,61 @@ function move(H, wide) {
   const plays = scenes.map((el, i) => {
     const tl = gsap.timeline({ paused: true });
     if (i === 0) {
-      tl.set('.night', { opacity: 1, '--r': 0 })
-        .to('.night', { '--r': 7, duration: 0.5, ease: 'power2.out' }, 0.25)
-        .to('.night', { '--r': 4, duration: 0.25, ease: 'none' })
-        .to('.night', { '--r': 130, duration: 2.4, ease: 'power2.inOut' })
-        .set('.night', { opacity: 0 })
-        .from(all('h1 path'), cut, wide ? 1.2 : 0.3)
-        .from('.herotext p, .herotext .fact', { opacity: 0, duration: 0.9, ease: 'power1.out' }, wide ? 2.3 : 1.3);
-      return tl;
+      fly(tl, all('h1 path'), 0);
+      return tl.from('.herotext p, .herotext .fact', slide, 0.5);
     }
-    tl.from(all('.place path', el), cut, 0).from(all('.say', el), { opacity: 0, duration: 0.7, ease: 'power1.out', stagger: 0.12 }, 0.35);
+    fly(tl, all('.place path', el), 0);
+    tl.from(all('.act, .say', el), slide, 0.2);
     if (shots[i]) tl.fromTo(all('.print img', el), shots[i][0], { ...shots[i][1], ease: 'power1.out' }, 0);
     if (i === 2) tl.fromTo(all('.fog', el), { opacity: 0.95 }, { opacity: 0, duration: 4.5, ease: 'power1.inOut' }, 0);
     if (i === 5) tl.fromTo(all('.fog', el), { opacity: 0 }, { opacity: 0.6, duration: 9, ease: 'power1.inOut' }, 1.2);
     return tl;
   });
 
-  // 換幕：下一幕從下面滑上來蓋住，前一幕慢半拍往上退、變暗
-  scenes.slice(0, -1).forEach((el, i) => gsap.timeline({ scrollTrigger: { start: i * H, end: (i + 1) * H, scrub: true } })
-    .to(all('.inner', el), { y: -H * 0.18, ease: 'none' }, 0)
-    .fromTo(all('.shade', el), { opacity: 0 }, { opacity: 0.6, ease: 'none' }, 0));
+  // 第一次打開網頁：街上的燈亮起來，之後再回到片名就跟其他幕一樣換
+  const lamp = () => gsap.timeline()
+    .set('.night', { opacity: 1, '--r': 0 })
+    .to('.night', { '--r': 7, duration: 0.5, ease: 'power2.out' }, 0.25)
+    .to('.night', { '--r': 4, duration: 0.25, ease: 'none' })
+    .to('.night', { '--r': 130, duration: 2.4, ease: 'power2.inOut' })
+    .set('.night', { opacity: 0 })
+    .add(() => plays[0].play(0), wide ? 1 : 0.3);
 
-  let now = -1, busy = null, quiet = 0, seen = 0, size = 0, dir = 1, before = top(), idle = 0, touch = null;
-  const show = (i) => { if (i === now) return; now = i; if (plays[i]) plays[i].restart(); };
+  // 換幕：上一幕往右淡出，下一幕的背景從左邊滑進來，文字跟著飛入，其他幕全部隱藏
+  const stage = root.querySelector('.stage');
+  const words = scenes.map((el) => el.querySelector('.words, .herotext'));
+  const views = scenes.map((el) => el.querySelector('.print, .heroimg'));
+  const tints = scenes.map((el) => getComputedStyle(el).getPropertyValue('--bg').trim());
+  let now = -1, busy = null, swap = null, quiet = 0, seen = 0, size = 0, dir = 1, before = top(), idle = 0, touch = null;
+  const show = (i) => {
+    if (i === now) return;
+    const old = now;
+    now = i;
+    swap?.kill();
+    scenes.forEach((el, k) => { if (k !== i) plays[k].pause(); gsap.set(el, { autoAlpha: k === old || k === i ? 1 : 0, zIndex: k === i ? 1 : 0 }); });
+    plays[i].progress(1).pause(0);             // 先收在第一格，等背景進來再飛
+    if (old < 0) {
+      gsap.set(stage, { backgroundColor: tints[i] });
+      if (i) plays[i].play(0); else swap = lamp();
+      return;
+    }
+    gsap.set('.night', { opacity: 0 });
+    swap = gsap.timeline()
+      .to(stage, { backgroundColor: tints[i], duration: 0.6, ease: 'none' }, 0)
+      .to(words[old], { x: far / 3, opacity: 0, duration: 0.35, ease: 'power2.in' }, 0)
+      .to(views[old], { xPercent: 25, duration: 0.8, ease: 'power2.in' }, 0)
+      .to(scenes[old], { autoAlpha: 0, duration: 0.7, ease: 'power1.inOut' }, 0.1)
+      .fromTo(views[i], { xPercent: -100, opacity: 0 }, { xPercent: 0, duration: 1, ease: 'power3.out' }, 0.1)
+      .to(views[i], { opacity: 1, duration: 0.5, ease: 'none' }, 0.1)
+      .fromTo(words[i], { x: 0, opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'none' }, 0.5)
+      .add(() => plays[i].play(0), 0.5);
+  };
   const go = (i) => {
     i = Math.max(0, Math.min(last, i));
-    const at = { y: top() };
-    if (busy) busy.kill();
-    busy = gsap.to(at, {
-      y: i * H, duration: 1.05, ease: 'power3.inOut',
-      onUpdate: () => window.scrollTo(0, at.y),
-      onComplete: () => { window.scrollTo(0, i * H); busy = null; quiet = 1; },
-    });
+    busy?.kill();
+    busy = gsap.delayedCall(1.1, () => { busy = null; quiet = 1; });
+    window.scrollTo({ top: i * H, behavior: 'instant' });   // 畫面是固定的，捲動位置只記錄現在第幾幕
+    show(i);
   };
   const near = () => Math.round(top() / H);
   // 六段之內由我們換幕；停在最後一段再往下，就交還一般捲動
@@ -134,10 +164,12 @@ function move(H, wide) {
   };
   const on = [[window, 'wheel', wheel], [window, 'touchstart', down], [window, 'touchmove', drag], [window, 'touchend', up], [window, 'touchcancel', up], [window, 'scroll', scroll], [root, 'click', click]];
   on.forEach(([el, k, f]) => el.addEventListener(k, f, { passive: false }));
-  off = () => { on.forEach(([el, k, f]) => el.removeEventListener(k, f)); clearTimeout(idle); if (busy) busy.kill(); };
-  // 還沒到的幕先收在第一格，已經在看的那一幕直接開演
-  plays.forEach((tl, i) => { if (i) tl.progress(1).progress(0); });
+  off = () => { on.forEach(([el, k, f]) => el.removeEventListener(k, f)); clearTimeout(idle); busy?.kill(); swap?.kill(); gsap.set([stage, ...scenes, ...words, ...views, '.night'], { clearProps: 'all' }); };
   show(Math.min(last, near()));
+  // 網址帶 #act3 這類時，六幕疊在一起，瀏覽器自己找不到位置
+  const land = () => { const i = scenes.findIndex((el) => '#' + el.id === location.hash); if (i >= 0 && i !== now) go(i); };
+  on.push([window, 'hashchange', land], [window, 'load', land]);
+  on.slice(-2).forEach(([el, k, f]) => el.addEventListener(k, f));
 
   // 六段之後：提問一個字一個字浮出來
   gsap.fromTo(all('#question path'), { opacity: 0.08 }, { opacity: 1, ease: 'none', stagger: 0.5, scrollTrigger: { trigger: '#question h2', start: 'top 82%', end: 'bottom 45%', scrub: true } });
