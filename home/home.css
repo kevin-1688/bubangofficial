@@ -11,10 +11,13 @@ img{display:block}
 .nav:hover{text-decoration:underline;text-underline-offset:6px}
 .lnk{display:inline-flex;align-items:center;min-height:44px;font-size:19px;text-underline-offset:7px}
 
-/* 六段場景：home.js 啟動後加上 .run，每段剛好一個畫面高 */
+/* 六段場景：home.js 啟動後加上 .run，六幕疊在同一個固定畫面，一次只出現一幕。
+   .scenes 仍有六個畫面高，捲動位置決定現在是哪一幕。沒有 .run 時六幕照順序往下排。 */
 .scenes{--t:clamp(150px,min(19vw,calc(var(--scene,840px)*.29)),280px)}
 .scene{position:relative;height:var(--scene,clamp(700px,58vw,880px));overflow:hidden;background:var(--bg);color:var(--ink)}
-.run .scene{position:sticky;top:0}
+.run .scenes{height:calc(var(--scene)*6)}
+.run .stage{position:sticky;top:0;height:var(--scene);overflow:hidden}
+.run .scene{position:absolute;inset:0;visibility:hidden;background:none}
 .s0,.s1{--bg:#080d18;--ink:#ece6dc}
 .s2{--bg:#47444a;--ink:#ece6dc}
 .s3{--bg:#d2e4f0;--ink:#1c332b}
@@ -22,7 +25,6 @@ img{display:block}
 .s5{--bg:#c1c0be;--ink:#2b2b2c}
 .s1 .lnk{color:#f0b653}
 .inner{position:absolute;inset:0}
-.shade{position:absolute;inset:0;background:#05080f;opacity:0;pointer-events:none}
 
 /* 片名 */
 .menu{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 28px;padding-top:14px}
