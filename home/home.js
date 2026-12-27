@@ -1,4 +1,4 @@
-// BǑ-BĀNG 首頁：Steam 連結，以及六段場景在同一個畫面裡換幕的動態（GSAP）
+// BǑ-BĀNG 首頁：Steam 與抖內連結，以及六段場景在同一個畫面裡換幕的動態（GSAP）
 (() => {
 // 商店頁公開後，把網址填進 STEAM_URL，中英文首頁的按鈕就會一起出現。
 // 只接受 https://store.steampowered.com/app/<App ID>，留空就完全不顯示。
@@ -9,6 +9,18 @@ if (/^https:\/\/store\.steampowered\.com\/app\/\d+/.test(STEAM_URL)) {
     link.textContent = document.documentElement.lang === 'en' ? 'Wishlist on Steam' : '在 Steam 加入願望清單';
     slot.replaceWith(link);
   });
+}
+
+// 抖內頁開好後，把網址填進 DONATE_URL，中英文首頁的支持區塊、選單和頁尾連結就會一起出現。
+// 只接受 https:// 開頭的網址，留空就完全不顯示。
+const DONATE_URL = '';
+if (/^https:\/\/[^\s/]+\.[^\s/]+/.test(DONATE_URL)) {
+  document.querySelectorAll('[data-donate-slot]').forEach((slot) => {
+    const link = Object.assign(document.createElement('a'), { href: DONATE_URL, className: 'tip', target: '_blank', rel: 'noopener' });
+    link.textContent = document.documentElement.lang === 'en' ? 'Leave a tip' : '抖內支持';
+    slot.replaceWith(link);
+  });
+  document.querySelectorAll('[data-donate]').forEach((el) => { el.hidden = false; });
 }
 
 const { gsap, ScrollTrigger } = window;
