@@ -83,6 +83,26 @@
     {
       "source": "/history/machangding",
       "destination": "/history/machangding/index.html"
+    },
+    {
+      "source": "/en/history",
+      "destination": "/en/history/index.html"
+    },
+    {
+      "source": "/en/history/feb-27",
+      "destination": "/en/history/feb-27/index.html"
+    },
+    {
+      "source": "/en/history/keelung",
+      "destination": "/en/history/keelung/index.html"
+    },
+    {
+      "source": "/en/history/green-island",
+      "destination": "/en/history/green-island/index.html"
+    },
+    {
+      "source": "/en/history/machangding",
+      "destination": "/en/history/machangding/index.html"
     }
   ]
 }
