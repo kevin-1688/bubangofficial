@@ -182,6 +182,7 @@
     <li><a href="#sf-system" class="nav-link">System</a></li>
     <li><a href="#play" class="nav-link">How it plays</a></li>
     <li><a href="#roadmap" class="nav-link">Status</a></li>
+    <li data-donate hidden><a href="#support" class="nav-link">Support</a></li>
     <li><a href="/" class="nav-link" lang="zh-TW" hreflang="zh-TW">中文</a></li>
   </ul>
   <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -198,6 +199,7 @@
     <li><a href="#sf-system" class="mobile-link">System</a></li>
     <li><a href="#play" class="mobile-link">How it plays</a></li>
     <li><a href="#roadmap" class="mobile-link">Status</a></li>
+    <li data-donate hidden><a href="#support" class="mobile-link">Support</a></li>
     <li><a href="/" class="mobile-link" lang="zh-TW" hreflang="zh-TW">中文</a></li>
   </ul>
 </div>
@@ -484,6 +486,19 @@
   </div>
 </section>
 
+<!-- SUPPORT：由 main.js 的 DONATE_URL 控制；沒有填網址時整個區塊和所有連結都不會出現 -->
+<section id="support" aria-labelledby="support-heading" data-donate hidden>
+  <div class="support-container">
+    <div class="section-header reveal">
+      <span class="section-header-label">Support</span>
+      <h2 id="support-heading">Support the game</h2>
+    </div>
+    <p class="support-text reveal"><span class="game-name">BǑ-BĀNG</span> is still in development. If you would like to see this story finished, you can chip in.</p>
+    <div class="support-action reveal"><span data-donate-slot></span></div>
+    <p class="support-note reveal">Tips are voluntary. They are not a pre-order and do not include the game. Payment is handled on an external site.</p>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer role="contentinfo">
   <span class="footer-logo">BǑ-BĀNG</span>
@@ -500,6 +515,7 @@
     <li><a href="#sf-system">System</a></li>
     <li><a href="#play">How it plays</a></li>
     <li><a href="#roadmap">Status</a></li>
+    <li data-donate hidden><a href="#support">Support</a></li>
     <li><a href="/" lang="zh-TW" hreflang="zh-TW">中文</a></li>
   </ul>
   <div class="footer-bottom">

@@ -656,6 +656,12 @@ nav {
 .roadmap-content p { font-family: 'Noto Serif TC', serif; font-size: 0.78rem; line-height: 2; color: var(--text-muted); font-weight: 300; }
 .roadmap-tag { display: inline-block; font-family: 'Courier Prime', monospace; font-size: 0.52rem; letter-spacing: 0.2em; padding: 0.18rem 0.55rem; border: 1px solid var(--ember); color: var(--ember); margin-bottom: 0.4rem; text-transform: uppercase; }
 
+/* ════════════ SUPPORT ════════════ */
+#support { padding: 5rem 1.5rem; background: var(--shadow); text-align: center; }
+.support-container { max-width: 640px; margin: 0 auto; }
+.support-text { font-family: 'Noto Serif TC', serif; font-size: 0.95rem; line-height: 2.1; color: var(--text-primary); font-weight: 300; margin: 2.5rem 0; }
+.support-note { font-family: 'Noto Serif TC', serif; font-size: 0.75rem; line-height: 1.9; color: var(--text-muted); margin-top: 2rem; }
+
 /* ════════════ FOOTER ════════════ */
 footer { padding: 4rem 1.5rem 3rem; border-top: 1px solid rgba(196,98,45,0.12); text-align: center; }
 .footer-logo { font-family: 'Cinzel O Caron', 'Cinzel', serif; font-size: 1.8rem; font-weight: 900; color: var(--ember); letter-spacing: 0.25em; display: block; margin-bottom: 0.4rem; }
@@ -725,6 +731,7 @@ footer { padding: 4rem 1.5rem 3rem; border-top: 1px solid rgba(196,98,45,0.12); 
   .play-grid { grid-template-columns: repeat(3, 1fr); }
   #endings { padding: 8rem 4rem; }
   #roadmap { padding: 8rem 4rem; }
+  #support { padding: 8rem 4rem; }
   footer { padding: 6rem 4rem 4rem; }
   .roadmap-items::before { left: 7rem; }
   .roadmap-item { grid-template-columns: 7rem 1fr; }

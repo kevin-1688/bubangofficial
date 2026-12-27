@@ -292,3 +292,23 @@ if (/^https:\/\/store\.steampowered\.com\/app\/\d+/.test(STEAM_URL)) {
     slot.replaceWith(link);
   });
 }
+
+// ── 11. DONATE LINK ──
+// 抖內頁開好後，把網址填進 DONATE_URL，中英文頁面的支持區塊、選單和頁尾連結就會一起出現。
+// 只接受 https:// 開頭的網址，留空就完全不顯示。
+const DONATE_URL = '';
+
+if (/^https:\/\/[^\s/]+\.[^\s/]+/.test(DONATE_URL)) {
+  document.querySelectorAll('[data-donate-slot]').forEach(slot => {
+    const link = document.createElement('a');
+    link.href = DONATE_URL;
+    link.className = 'btn-primary';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const label = document.createElement('span');
+    label.textContent = document.documentElement.lang === 'en' ? 'Leave a tip' : '抖內支持';
+    link.appendChild(label);
+    slot.replaceWith(link);
+  });
+  document.querySelectorAll('[data-donate]').forEach(el => { el.hidden = false; });
+}
