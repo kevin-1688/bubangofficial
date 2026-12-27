@@ -13,6 +13,7 @@ for (const marker of markers) {
 
 const share = document.querySelector('#share');
 const status = document.querySelector('#status');
+const en = document.documentElement.lang === 'en';
 
 if (navigator.clipboard) {
   share.hidden = false;
@@ -20,9 +21,9 @@ if (navigator.clipboard) {
     try {
       const canonical = document.querySelector('link[rel="canonical"]');
       await navigator.clipboard.writeText(canonical.href);
-      status.textContent = '已複製本頁連結';
+      status.textContent = en ? 'Link copied' : '已複製本頁連結';
     } catch {
-      status.textContent = '請從瀏覽器網址列複製連結';
+      status.textContent = en ? 'Copy the link from your browser’s address bar' : '請從瀏覽器網址列複製連結';
     }
   });
 }
