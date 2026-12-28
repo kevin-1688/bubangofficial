@@ -65,7 +65,7 @@ function move(H, wide) {
       fly(tl, all('h1 path'), 0);
       return tl.from('.herotext p, .herotext .fact', slide, 0.5);
     }
-    fly(tl, all('.place path', el), 0);
+    tl.from(el.querySelector('.place'), slide, 0);
     tl.from(all('.act, .say', el), slide, 0.2);
     if (shots[i]) tl.fromTo(all('.print img', el), shots[i][0], { ...shots[i][1], ease: 'power1.out' }, 0);
     if (i === 2) tl.fromTo(all('.fog', el), { opacity: 0.95 }, { opacity: 0, duration: 4.5, ease: 'power1.inOut' }, 0);
@@ -171,8 +171,8 @@ function move(H, wide) {
   on.push([window, 'hashchange', land], [window, 'load', land]);
   on.slice(-2).forEach(([el, k, f]) => el.addEventListener(k, f));
 
-  // 六段之後：提問一個字一個字浮出來
-  gsap.fromTo(all('#question path'), { opacity: 0.08 }, { opacity: 1, ease: 'none', stagger: 0.5, scrollTrigger: { trigger: '#question h2', start: 'top 82%', end: 'bottom 45%', scrub: true } });
+  // 六段之後：提問隨捲動逐行浮出
+  gsap.fromTo(all('#question h2 span'), { opacity: 0.35 }, { opacity: 1, ease: 'none', stagger: 0.5, scrollTrigger: { trigger: '#question h2', start: 'top 82%', end: 'bottom 45%', scrub: true } });
   // 操作表：每一列都滑進來，只有「不要動」不動
   gsap.from(all('.key').slice(0, -1), { x: wide ? 80 : 40, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.09, scrollTrigger: { trigger: '.key', start: 'top 80%' } });
 }
