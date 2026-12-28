@@ -2,7 +2,7 @@
   color-scheme: dark;
   background: #151715;
   color: #eee9df;
-  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.7;
   --ink: #eee9df;
   --muted: #bfb9ab;
@@ -16,7 +16,6 @@ a:hover { color: var(--ink); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 button { color: var(--ink); cursor: pointer; font: inherit; }
 p, h1, h2, h3 { margin: 0; }
-h1, h2, .voice h3 { font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif; }
 h1 { font-size: clamp(3rem, 7.2vw, 6.8rem); line-height: 1.07; font-weight: 800; letter-spacing: -.04em; }
 h2 { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.15; }
 h3 { font-size: 1.22rem; line-height: 1.45; }
@@ -35,14 +34,14 @@ h3 { font-size: 1.22rem; line-height: 1.45; }
 .hero-inner { padding-block: clamp(3.5rem, 9vw, 8rem) clamp(3rem, 7vw, 5.5rem); }
 .eyebrow, .tag { color: var(--accent); font-size: .88rem; font-weight: 700; letter-spacing: .12em; margin-bottom: .8rem; }
 .eyebrow span { display: inline-block; width: 1.4rem; height: 1px; background: currentColor; margin: 0 .45rem .25rem; }
-.date, .meta { font-family: ui-monospace, "Noto Sans TC", monospace; color: var(--muted); font-size: .9rem; }
+.date, .meta { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .9rem; }
 .date { margin: 1.45rem 0 .75rem; }
 .intro { max-width: 37rem; font-size: clamp(1.05rem, 2vw, 1.22rem); }
 .related { margin-top: 1rem; }
 .ruled { padding-block: clamp(2.4rem, 6vw, 5rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
 .timeline, .sources, .places { list-style: none; padding: 0; margin: 1.5rem 0 0; }
 .timeline li { display: grid; grid-template-columns: minmax(7.5rem, 23%) 1fr; gap: .6rem; border-top: 1px solid var(--line); padding: .9rem 0; }
-.timeline time { color: var(--accent); font-family: ui-monospace, monospace; }
+.timeline time { color: var(--accent); font-variant-numeric: tabular-nums; }
 .timeline a { white-space: nowrap; }
 .note { border-left: 2px solid var(--accent); padding-left: .95rem; margin-top: 1.15rem; color: var(--muted); }
 .map-layout { display: grid; grid-template-columns: 1.55fr 1fr; margin-top: 1.5rem; border: 1px solid var(--line); }
@@ -64,7 +63,7 @@ h3 { font-size: 1.22rem; line-height: 1.45; }
 .sources li { display: grid; grid-template-columns: 2rem 1fr; gap: .8rem; border-top: 1px solid var(--line); padding: .9rem 0; scroll-margin-top: 1rem; }
 .sources li:target { background: #2d3027; }
 .sources h3 { margin: .18rem 0; }
-.source-id { color: var(--accent); font-family: ui-monospace, monospace; }
+.source-id { color: var(--accent); font-variant-numeric: tabular-nums; }
 .sources .meta { overflow-wrap: anywhere; }
 .fiction { padding: clamp(1.2rem, 4vw, 2.4rem); border: 1px dashed var(--accent); }
 .fiction p:last-child { margin-top: 1rem; }
@@ -76,7 +75,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7
   .map iframe { min-height: 17rem; }
   .timeline li { grid-template-columns: 1fr; gap: .15rem; }
 }
-blockquote { margin: 0 0 .85rem; color: var(--accent); font: 650 1.25rem/1.6 "Noto Serif TC", "Songti TC", serif; }
+blockquote { margin: 0 0 .85rem; color: var(--accent); font: 700 1.25rem/1.6 var(--font-sans); }
 .sequence { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1.3rem; border-bottom: 1px solid var(--line); }
 .sequence a { display: grid; min-height: 2.75rem; }
 .sequence a[rel="next"] { margin-inline-start: auto; text-align: end; }

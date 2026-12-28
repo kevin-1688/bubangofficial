@@ -1,0 +1,29 @@
+/* GenSen Rounded 2.100 TW (ButTaiwan), SIL OFL 1.1.
+   The webfonts are subset to site text and common punctuation/Latin characters. */
+@font-face {
+  font-family: "GenSen Rounded TW";
+  src: url("./gensen-rounded-tw-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GenSen Rounded TW";
+  src: url("./gensen-rounded-tw-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GenSen Rounded TW";
+  src: url("./gensen-rounded-tw-900.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "GenSen Rounded TW", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
